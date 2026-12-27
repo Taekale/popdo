@@ -120,11 +120,11 @@
     <!-- ======== 한국어 ======== -->
     <div id="ko">
         <h1>PopDo 개인정보처리방침</h1>
-        <p class="update-date">최종 업데이트: 2026년 8월 1일</p>
+        <p class="update-date">최종 업데이트: 2026년 12월 27일</p>
 
         <div class="highlight">
             <p><strong>PopDo</strong>는 사용자의 개인정보를 최우선으로 생각합니다.
-            할 일 데이터는 서버에 저장되지 않으며, 모든 정보는 사용자 기기 내에만 안전하게 보관됩니다.</p>
+            할 일 데이터는 사용자 기기에 저장되며, 개발자는 이를 받는 서버를 운영하지 않습니다.</p>
         </div>
 
         <h2>1. 수집하는 정보</h2>
@@ -149,25 +149,28 @@
             </tr>
             <tr>
                 <td>음성 입력</td>
-                <td>기기 내 음성인식 API만 사용 (서버 미전송)</td>
+                <td>기기에 설정된 음성 인식 서비스(Android: Google 등, iOS: Apple)가 처리. 기기와 언어에 따라 해당 서비스의 서버로 전송될 수 있음</td>
                 <td>음성 텍스트 변환 입력</td>
             </tr>
             <tr>
                 <td>구매 내역</td>
-                <td>Google Play Billing Library 처리 (앱 서버 없음)</td>
+                <td>Google Play 또는 App Store가 처리 (앱 서버 없음)</td>
                 <td>Pro 구독 상태 확인</td>
             </tr>
             <tr>
                 <td>기기 광고 ID</td>
-                <td>Google AdMob으로 전송</td>
+                <td>Google AdMob(Android, iOS) 및 Start.io(Android)로 전송. iOS에서는 추적을 허용한 경우에만 사용</td>
                 <td>광고 노출 (비구독 사용자)</td>
             </tr>
         </table>
 
+        <p>사진 속 글자 인식에는 기기 안에서 동작하는 Google ML Kit을 사용합니다. 사진은 전송되지 않지만, ML Kit은 기기·앱 정보와 성능 진단 정보를 Google에 보낼 수 있습니다.</p>
+
         <h2>2. 앱 권한 사용 목적</h2>
         <ul>
             <li><strong>다른 앱 위에 표시 (SYSTEM_ALERT_WINDOW)</strong>: 사용자가 직접 활성화한 경우에 한해 오버레이 팝업 형태로 할 일 목록을 표시합니다.</li>
-            <li><strong>마이크 (RECORD_AUDIO)</strong>: 사용자가 음성 입력 버튼을 탭했을 때만 활성화되며, 기기 내 음성인식 서비스(Android SpeechRecognizer)를 통해 텍스트로 변환됩니다. 음성 데이터는 앱 서버 또는 제3자 서버로 전송되지 않습니다.</li>
+            <li><strong>마이크 (RECORD_AUDIO)</strong>: 사용자가 음성 입력 버튼을 탭했을 때만 활성화되며, 기기의 음성 인식 서비스를 통해 텍스트로 변환됩니다. 개발자는 음성을 받거나 저장하지 않지만, 음성 인식 서비스 제공자(Google, Apple 등)의 서버에서 처리될 수 있습니다.</li>
+            <li><strong>카메라 (CAMERA)</strong>: 사용자가 사진 촬영을 선택했을 때만 사용하며, 사진 속 글자는 기기 안에서 인식합니다.</li>
             <li><strong>백그라운드 실행 (FOREGROUND_SERVICE_SPECIAL_USE)</strong>: 화면이 켜졌을 때 잠금화면에 할 일 목록을 즉시 표시하기 위해 사용됩니다.</li>
             <li><strong>전체 화면 알림 (USE_FULL_SCREEN_INTENT)</strong>: 잠금화면 위에 할 일 목록을 표시하기 위해 사용됩니다.</li>
             <li><strong>자동 실행 (RECEIVE_BOOT_COMPLETED)</strong>: 기기 재부팅 후에도 설정한 알림이 정상 작동하도록 지원합니다.</li>
@@ -176,18 +179,20 @@
         </ul>
 
         <h2>3. 광고 서비스 (비구독 사용자)</h2>
-        <p>비구독 사용자에게 Google AdMob을 통해 광고가 표시됩니다. AdMob은 광고 노출 및 최적화를 위해 기기 광고 ID를 사용할 수 있습니다.</p>
+        <p>비구독 사용자에게 Google AdMob을 통해 광고가 표시되며, Android에서는 Start.io 광고도 표시될 수 있습니다. 이 서비스들은 광고를 보여주고 효과를 측정하기 위해 기기 식별자(광고 ID 등), IP 주소로 추정한 대략적인 위치, 광고 및 앱 사용 상호작용, 성능과 오류 정보를 수집할 수 있습니다.</p>
+        <p>iOS에서는 추적 허용 창에서 동의한 경우에만 광고 ID를 사용합니다. 동의하지 않아도 모든 기능을 똑같이 쓸 수 있으며, 맞춤형이 아닌 광고가 표시될 수 있습니다.</p>
         <ul>
             <li>잠금화면 표면에서는 광고가 표시되지 않습니다 (Google Play 잠금화면 광고 정책 준수).</li>
             <li>Pro 구독 시 모든 광고가 제거됩니다.</li>
             <li><a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a></li>
+            <li><a href="https://www.start.io/policy/privacy-policy/" target="_blank">Start.io 개인정보처리방침</a></li>
         </ul>
 
         <h2>4. Pro 구독 및 결제</h2>
-        <p>PopDo Pro 구독은 Google Play Billing을 통해 처리됩니다. 앱은 카드 번호 등 결제 정보를 직접 수집하거나 저장하지 않습니다. 구독 관리 및 취소는 Google Play 구독 관리 페이지에서 언제든지 가능합니다.</p>
+        <p>PopDo Pro 구독은 Google Play(Android) 또는 App Store(iOS)를 통해 처리됩니다. 앱은 카드 번호 등 결제 정보를 직접 수집하거나 저장하지 않습니다. 구독 관리 및 취소는 해당 스토어의 구독 관리 페이지에서 언제든지 가능합니다.</p>
 
         <h2>5. 데이터 저장 및 파기</h2>
-        <p>모든 할 일 데이터는 사용자 기기에만 저장됩니다. 앱을 삭제하면 기기 내 모든 데이터(할 일, 첨부 이미지 등)가 함께 삭제됩니다.</p>
+        <p>할 일 데이터는 사용자 기기에 저장됩니다. 앱을 삭제하면 기기 내 앱 데이터가 함께 삭제됩니다. 기기 백업(Android 백업, iCloud)을 켠 경우 사용자 본인의 계정에 백업본이 남을 수 있습니다.</p>
 
         <h2>6. 아동 개인정보 보호</h2>
         <p>PopDo는 만 13세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
@@ -205,11 +210,11 @@
     <!-- ======== English ======== -->
     <div id="en">
         <h1>PopDo Privacy Policy</h1>
-        <p class="update-date">Last updated: August 1, 2026</p>
+        <p class="update-date">Last updated: December 27, 2026</p>
 
         <div class="highlight">
             <p><strong>PopDo</strong> is committed to protecting your privacy.
-            Your to-do data is never stored on our servers — everything stays securely on your device.</p>
+            Your to-do data is stored on your device, and the developer operates no server that receives it.</p>
         </div>
 
         <h2>1. Information We Collect</h2>
@@ -234,25 +239,28 @@
             </tr>
             <tr>
                 <td>Voice input</td>
-                <td>Processed on-device via Android SpeechRecognizer only (never sent to a server)</td>
+                <td>Handled by the device's speech recognition service (Android: Google or another provider, iOS: Apple). Depending on device and language, audio may be sent to that provider's servers</td>
                 <td>Voice-to-text task input</td>
             </tr>
             <tr>
                 <td>Purchase history</td>
-                <td>Handled by Google Play Billing Library (no app server)</td>
+                <td>Handled by Google Play or the App Store (no app server)</td>
                 <td>Pro subscription status verification</td>
             </tr>
             <tr>
                 <td>Device advertising ID</td>
-                <td>Shared with Google AdMob</td>
+                <td>Shared with Google AdMob (Android, iOS) and Start.io (Android). On iOS, used only if you allow tracking</td>
                 <td>Ad display (non-subscribers only)</td>
             </tr>
         </table>
 
+        <p>Text in photos is recognized on the device with Google ML Kit. Photos are not sent, but ML Kit may send device and app information and performance diagnostics to Google.</p>
+
         <h2>2. App Permissions</h2>
         <ul>
             <li><strong>Display over other apps (SYSTEM_ALERT_WINDOW)</strong>: Used to show an overlay to-do list popup, only when the user explicitly enables the "Overlay Widget" feature in settings.</li>
-            <li><strong>Microphone (RECORD_AUDIO)</strong>: Activated only when the user taps the voice input button. Audio is converted to text on-device via Android SpeechRecognizer and is never transmitted to any server.</li>
+            <li><strong>Microphone (RECORD_AUDIO)</strong>: Activated only when the user taps the voice input button. Audio is converted to text by the device's speech recognition service. The developer never receives or stores audio, but it may be processed on the servers of the speech provider (such as Google or Apple).</li>
+            <li><strong>Camera (CAMERA)</strong>: Used only when the user chooses to take a photo. Text in the photo is recognized on the device.</li>
             <li><strong>Foreground service (FOREGROUND_SERVICE_SPECIAL_USE)</strong>: Keeps the app ready to instantly display the to-do list when the screen is turned on.</li>
             <li><strong>Full-screen intent (USE_FULL_SCREEN_INTENT)</strong>: Used to display the to-do list on the lock screen surface.</li>
             <li><strong>Boot receiver (RECEIVE_BOOT_COMPLETED)</strong>: Ensures scheduled notifications work correctly after a device reboot.</li>
@@ -261,18 +269,20 @@
         </ul>
 
         <h2>3. Advertising (Non-subscribers)</h2>
-        <p>Ads are displayed to non-subscribers via Google AdMob, which may use device advertising IDs for ad optimization.</p>
+        <p>Ads are shown to non-subscribers via Google AdMob, and on Android via Start.io as well. To show ads and measure how they perform, these services may collect device identifiers (such as the advertising ID), approximate location estimated from the IP address, interactions with ads and the app, and performance and crash information.</p>
+        <p>On iOS, the advertising ID is used only if you allow tracking when asked. If you decline, every feature works the same and you may see ads that are not personalized.</p>
         <ul>
             <li>No ads are shown on the lock screen surface (compliant with Google Play lock screen ad policy).</li>
             <li>All ads are removed for Pro subscribers.</li>
             <li><a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+            <li><a href="https://www.start.io/policy/privacy-policy/" target="_blank">Start.io Privacy Policy</a></li>
         </ul>
 
         <h2>4. Pro Subscription &amp; Payments</h2>
-        <p>PopDo Pro subscriptions are processed by Google Play Billing. The app does not collect or store payment card information. You can manage or cancel your subscription at any time via Google Play's subscription management page.</p>
+        <p>PopDo Pro subscriptions are processed by Google Play (Android) or the App Store (iOS). The app does not collect or store payment card information. You can manage or cancel your subscription at any time on that store's subscription management page.</p>
 
         <h2>5. Data Retention &amp; Deletion</h2>
-        <p>All task data is stored only on your device. Uninstalling the app permanently deletes all locally stored data (tasks, images, settings).</p>
+        <p>Task data is stored on your device. Uninstalling the app deletes its data from the device. If device backup (Android backup, iCloud) is on, a copy may remain in your own account.</p>
 
         <h2>6. Children's Privacy</h2>
         <p>PopDo does not knowingly collect personal information from children under 13.</p>
@@ -298,7 +308,7 @@
         const ko = document.getElementById('ko');
         const en = document.getElementById('en');
         const btn = document.getElementById('langBtn');
-        if (en.style.display === 'none') {
+        if (en.style.display !== 'block') {
             ko.style.display = 'none';
             en.style.display = 'block';
             btn.textContent = '한국어';
